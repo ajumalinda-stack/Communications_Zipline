@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linda Juma | Zipline Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coffee: #1a1008;
+    --espresso: #0e0a04;
+    --terra: #8B3A1A;
+    --ochre: #C97D2E;
+    --sage: #5C6B4A;
+    --cream: #EDE3D0;
+    --dust: #B8A898;
+    --kente-gold: #D4A017;
+    --kente-red: #8B1A1A;
+    --kente-green: #1A4A2E;
+    --zipline-blue: #1A3A5C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--espresso);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* KENTE STRIPE DIVIDER */
+  .kente {
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--kente-gold) 0px, var(--kente-gold) 12px,
+      var(--kente-red) 12px, var(--kente-red) 20px,
+      var(--kente-green) 20px, var(--kente-green) 32px,
+      var(--kente-gold) 32px, var(--kente-gold) 40px,
+      var(--espresso) 40px, var(--espresso) 48px
+    );
+    width: 100%;
+  }
+
+  /* =========== HERO =========== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(139,58,26,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,125,46,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--ochre);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 9vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-name span {
+    display: block;
+    color: var(--ochre);
+  }
+
+  .hero-tagline {
+    font-size: 18px;
+    font-style: italic;
+    color: var(--dust);
+    line-height: 1.6;
+    max-width: 380px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    background: var(--ochre);
+    padding: 14px 32px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .hero-cta:hover {
+    background: var(--terra);
+    color: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+  }
+
+  .drone-visual {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards 1s;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,125,46,0.2);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--ochre);
+  }
+
+  .stat-card:hover {
+    background: rgba(201,125,46,0.06);
+    transform: translateX(4px);
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--ochre);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--dust);
+    text-transform: uppercase;
+  }
+
+  .stat-sub {
+    font-size: 13px;
+    color: var(--cream);
+    margin-top: 6px;
+    font-style: italic;
+    opacity: 0.7;
+  }
+
+  /* =========== SECTION SHARED =========== */
+  section {
+    padding: 100px 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--ochre);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,125,46,0.3);
+    max-width: 80px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 76px);
+    line-height: 0.95;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .section-title em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ochre);
+  }
+
+  /* =========== THE BRIEF =========== */
+  .brief-section {
+    background: var(--coffee);
+  }
+
+  .brief-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 64px;
+  }
+
+  .brief-intro {
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--cream);
+    font-weight: 300;
+  }
+
+  .brief-intro strong {
+    color: var(--ochre);
+    font-weight: 600;
+  }
+
+  .problem-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .problem-card {
+    border: 1px solid rgba(139,58,26,0.3);
+    padding: 28px;
+    position: relative;
+    background: rgba(139,58,26,0.05);
+    transition: all 0.3s ease;
+  }
+
+  .problem-card:hover {
+    border-color: var(--terra);
+    background: rgba(139,58,26,0.1);
+  }
+
+  .problem-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: rgba(201,125,46,0.15);
+    position: absolute;
+    top: 8px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .problem-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--terra);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .problem-body {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--dust);
+    font-weight: 300;
+  }
+
+  /* =========== THE DIAGNOSIS =========== */
+  .diagnosis-section {
+    background: var(--espresso);
+    position: relative;
+  }
+
+  .diagnosis-section::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 400px;
+    color: rgba(201,125,46,0.04);
+    position: absolute;
+    top: -60px;
+    left: 40px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .pull-quote {
+    font-size: clamp(22px, 3vw, 32px);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--cream);
+    font-weight: 300;
+    max-width: 800px;
+    margin: 48px auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 0 40px;
+  }
+
+  .pull-quote strong {
+    font-style: normal;
+    color: var(--ochre);
+    font-weight: 600;
+  }
+
+  .timeline {
+    margin-top: 80px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--ochre) 20%, var(--ochre) 80%, transparent);
+    margin-left: 20px;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+    align-items: start;
+  }
+
+  .timeline-dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--ochre);
+    border-radius: 50%;
+    background: var(--espresso);
+    margin-top: 6px;
+    margin-left: 14px;
+    flex-shrink: 0;
+  }
+
+  .timeline-content {}
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ochre);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .timeline-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .timeline-body {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--dust);
+    font-weight: 300;
+  }
+
+  /* =========== THE OFFER =========== */
+  .offer-section {
+    background: var(--coffee);
+  }
+
+  .offer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 64px;
+    align-items: start;
+  }
+
+  .offer-left {}
+
+  .offer-lead {
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--cream);
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .offer-lead em {
+    font-style: italic;
+    color: var(--ochre);
+  }
+
+  .credential-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .credential-list li {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+
+  .credential-dash {
+    color: var(--ochre);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    flex-shrink: 0;
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+
+  .credential-text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--dust);
+    font-weight: 300;
+  }
+
+  .credential-text strong {
+    display: block;
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-style: normal;
+  }
+
+  .offer-right {
+    position: relative;
+  }
+
+  .profile-box {
+    border: 1px solid rgba(201,125,46,0.25);
+    padding: 40px;
+    background: rgba(201,125,46,0.03);
+  }
+
+  .profile-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .profile-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ochre);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .profile-bio {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--dust);
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .profile-markets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .market-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    border: 1px solid var(--sage);
+    padding: 5px 12px;
+  }
+
+  .profile-cta {
+    display: block;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    background: var(--ochre);
+    padding: 16px 32px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+  }
+
+  .profile-cta:hover {
+    background: var(--terra);
+    color: var(--cream);
+  }
+
+  .profile-cta-secondary {
+    display: block;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dust);
+    border: 1px solid rgba(201,125,46,0.3);
+    padding: 14px 32px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .profile-cta-secondary:hover {
+    border-color: var(--ochre);
+    color: var(--ochre);
+  }
+
+  /* =========== FOOTER =========== */
+  footer {
+    background: var(--espresso);
+    padding: 48px 0;
+    text-align: center;
+  }
+
+  .footer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--cream);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .footer-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--dust);
+    text-transform: uppercase;
+  }
+
+  /* =========== ANIMATIONS =========== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* =========== MOBILE =========== */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 80px 32px 40px; }
+    .hero-right { padding: 40px 32px 80px; }
+    .brief-grid, .offer-grid { grid-template-columns: 1fr; gap: 48px; }
+    .container { padding: 0 32px; }
+    section { padding: 72px 0; }
+    .offer-right { position: static; }
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: rgba(139,58,26,0.12);
+    border-left: 3px solid var(--terra);
+    padding: 24px 28px;
+    margin: 40px 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--cream);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .numbers-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,125,46,0.15);
+    margin: 64px 0;
+  }
+
+  .numbers-cell {
+    background: var(--coffee);
+    padding: 32px 28px;
+    text-align: center;
+  }
+
+  .numbers-cell .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--ochre);
+    line-height: 1;
+    display: block;
+  }
+
+  .numbers-cell .num-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--dust);
+    text-transform: uppercase;
+    margin-top: 6px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Head of Communications, Africa · Zipline</p>
+    <h1 class="hero-name">Linda<span>Juma</span></h1>
+    <p class="hero-tagline">Zipline has spent eight years proving the model works. The next chapter is about making sure the world, and every government in it, understands what has been built.</p>
+    <a href="#the-brief" class="hero-cta">Read the brief</a>
+  </div>
+  <div class="hero-right">
+    <div class="drone-visual">
+      <div class="stat-card">
+        <div class="stat-number">2M+</div>
+        <div class="stat-label">Autonomous deliveries. Zero safety incidents. Eight years of earned trust.</div>
+        <div class="stat-sub">The proof of concept is over. The scale-up has begun.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">$550M</div>
+        <div class="stat-label">In government commitments across five African countries.</div>
+        <div class="stat-sub">A story this large needs a dedicated voice to hold it.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">17</div>
+        <div class="stat-label">Years navigating regulated environments across East Africa.</div>
+        <div class="stat-sub">Six countries. Boards, regulators, ministers. Rooms that mattered.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="kente"></div>
+
+<!-- THE BRIEF -->
+<section class="brief-section" id="the-brief">
+  <div class="container">
+    <p class="section-label reveal">The moment</p>
+    <h2 class="section-title reveal">Zipline has built<br><em>something extraordinary.</em><br>The narrative is ready to match it.</h2>
+    <div class="brief-grid">
+      <div class="brief-intro reveal">
+        <p>Rwanda just became the first country in Africa with full nationwide autonomous logistics coverage. A $150M US State Department partnership is unlocking national-scale expansion across five countries. Governments that have seen Zipline work are choosing to invest their own resources to keep it. The proof of concept phase is over.</p>
+        <div class="highlight-box">
+          What comes next is a different kind of challenge, and a different kind of opportunity. Five governments. Five political contexts. One coherent story that has to land differently in each capital, in each media environment, in front of each minister. This is the moment that needs a dedicated voice.
+        </div>
+        <p style="font-size:17px; line-height:1.7; color:var(--dust); font-weight:300;">The work ahead spans four dimensions simultaneously: the external narrative that governments, media, and partners experience; the internal rhythm that keeps 800 staff across five countries connected to the mission; the executive communications that prepare senior leaders for every high-stakes room; and the strategic advisory that shapes decisions before they become announcements. That is not a communications brief. It is a strategic leadership brief with a communications mandate.</p>
+      </div>
+      <div class="problem-cards reveal">
+        <div class="problem-card">
+          <div class="problem-number">01</div>
+          <div class="problem-title">The government relationship opportunity</div>
+          <div class="problem-body">Every African government in Zipline's network is a long-term partner with its own fiscal realities, political pressures, and public health mandates. The opportunity is to build communications infrastructure that holds those relationships through every season, including the difficult ones, so that Zipline becomes indispensable to each government's own story, not just its health system.</div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-number">02</div>
+          <div class="problem-title">The market-by-market narrative opportunity</div>
+          <div class="problem-body">Rwanda signed. Nigeria, Kenya, and Côte d'Ivoire are each at a different point in their journey with Zipline. Each has a different political moment, a different media landscape, a different set of stakeholders drawing conclusions. The opportunity is a communications strategy that meets each government exactly where it is: with the right message, through the right voice, at the right time.</div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-number">03</div>
+          <div class="problem-title">The dual-audience opportunity</div>
+          <div class="problem-body">Zipline now operates at the intersection of African sovereign health infrastructure and US foreign policy. That is a rare and powerful position. It requires a narrative that speaks authentically to both audiences simultaneously. African governments need to hear partnership and sovereignty. Washington needs to hear innovation and results. One story. Two truths. Enormous upside if held well.</div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-number">04</div>
+          <div class="problem-title">The internal communications opportunity</div>
+          <div class="problem-body">Zipline Africa has roughly 800 staff across five countries: flight operators, health logistics teams, customer experience specialists, and engineers working in Kisumu, Kaduna, Kigali, and Abidjan. They deliver the mission every day. The opportunity is to build the internal rhythms that connect those people to each other and to the larger story, so that every person on the ground understands what they are part of and feels it.</div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-number">05</div>
+          <div class="problem-title">The executive voice opportunity</div>
+          <div class="problem-body">Caitlin Burton is one of the most visible leaders in African health technology. She speaks at State Department briefings, signs national contracts, and represents Zipline at the highest levels of government and global health. The opportunity is to build the infrastructure around that voice: the briefings, the talking points, the speech preparation, and the strategic advisory that ensures every public appearance advances the mission with precision and confidence.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="kente"></div>
+
+<!-- THE DIAGNOSIS -->
+<section class="diagnosis-section">
+  <div class="container">
+    <p class="section-label reveal">The context</p>
+    <h2 class="section-title reveal">What this moment<br><em>actually requires</em></h2>
+    
+    <p class="pull-quote reveal">Zipline has done something that most organisations never do. It built real infrastructure, proved it works, and earned the trust of governments that are now choosing to pay for it themselves. <strong>The next chapter is about protecting and extending that trust</strong> at a scale and complexity that deserves its own dedicated function.</p>
+
+    <div class="numbers-row reveal">
+      <div class="numbers-cell">
+        <span class="num">5</span>
+        <span class="num-label">Countries. 5 political contexts. 5 sets of ministers who need to feel understood.</span>
+      </div>
+      <div class="numbers-cell">
+        <span class="num">800</span>
+        <span class="num-label">Staff across Africa who deserve to feel connected to the mission they are delivering.</span>
+      </div>
+      <div class="numbers-cell">
+        <span class="num">1</span>
+        <span class="num-label">Moment to build the Africa communications function from the ground up. Right.</span>
+      </div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">2016 to 2024</div>
+          <div class="timeline-title">Zipline earns the right to this moment.</div>
+          <div class="timeline-body">Eight years of operations. 1.8 million deliveries. Zero safety incidents. Governments across five African countries choosing to pay out of their own budgets because the results are undeniable. This is not a company asking for trust. It is a company that has earned it and now needs to hold it at a new level of complexity.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Nov 2025</div>
+          <div class="timeline-title">The $150M deal changes the scale of the story.</div>
+          <div class="timeline-body">The US State Department partnership is announced. Rwanda, Ghana, Nigeria, Kenya, and Côte d'Ivoire are all named. The funds unlock when governments sign national contracts. This is Zipline's biggest moment. It is playing out across five different political environments at once, each requiring its own careful narrative management.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Feb 2026</div>
+          <div class="timeline-title">Rwanda signs. The model is validated. The opportunity sharpens.</div>
+          <div class="timeline-body">Rwanda becomes the first country in Africa with full nationwide autonomous logistics coverage. It is proof that the expansion model works. Now Nigeria, Kenya, and Côte d'Ivoire are watching. Each needs a communications approach that speaks to its own political moment, its own ministers, its own public conversation about what Zipline means for them.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Now · April 2026</div>
+          <div class="timeline-title">The right moment to build the communications function.</div>
+          <div class="timeline-body">Four national contracts in progress. A $550M story that needs to be told differently in five capitals. An Africa business that has outgrown ad hoc communications and is ready for dedicated, strategic, senior leadership of its narrative. This role exists because the ambition demands it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="kente"></div>
+
+<!-- THE OFFER -->
+<section class="offer-section">
+  <div class="container">
+    <p class="section-label reveal">The offer</p>
+    <h2 class="section-title reveal">What <em>Linda Juma</em><br>brings to this moment</h2>
+    <div class="offer-grid">
+      <div class="offer-left">
+        <p class="offer-lead reveal">I am not a traditional communications professional who has learned to navigate governments. <em>I am a strategic operator who has spent 17 years navigating governments, regulators, and powerful people.</em> I am now putting my name on it.</p>
+        <ul class="credential-list reveal">
+          <li>
+            <div class="credential-text">
+              <strong>I build things from scratch when no template exists.</strong>
+              When the Insurance (Bancassurance) Regulations 2020 came into effect, nobody in Kenya had built this compliance framework before. I designed the registration structure, governance architecture, and reporting system at my own organisation while simultaneously guiding 20 member institutions through the same transition. No consultant to call. No peer who had done it. I read the regulation and built the answer.
+            </div>
+          </li>
+          <li>
+            <div class="credential-text">
+              <strong>I am the person others default to when something has no owner.</strong>
+              Throughout my career, colleagues and senior leaders have arrived at my desk with problems that fell outside any existing structure: logistics, operations, risk, governance, communications. They assumed I would know. I always found the answer and built the structure around it. The BAK operational and communications function did not exist before I joined. I built it, staffed it, and ran it.
+            </div>
+          </li>
+          <li>
+            <div class="credential-text">
+              <strong>I have been in the room when it matters.</strong>
+              As Strategic Partner to the MD of KCB Bancassurance, I prepared executive briefs, managed board communications, and coordinated with regulators across six East African countries. I know what it takes to hold a government relationship with care and precision, especially when the environment is complex and the stakes are high.
+            </div>
+          </li>
+          <li>
+            <div class="credential-text">
+              <strong>I understand how power moves in African capitals.</strong>
+              I have operated inside Kenya's financial regulatory environment. I have managed relationships with the Insurance Regulatory Authority, CBK-adjacent bodies, and Ministry officials. I know that the person with the title is rarely the person with the decision. Finding the actual decision-maker and building trust with them is a discipline I have practised for 17 years.
+            </div>
+          </li>
+          <li>
+            <div class="credential-text">
+              <strong>I deliver under constraint, without being there.</strong>
+              In 2022 I organised an incentive trip to the Qatar World Cup for 27 people including 5 senior executives. I had never attended a World Cup. I had never been to Qatar. The budget did not allow me to travel and verify arrangements in person. I navigated Qatar's government booking requirements from Nairobi, secured the partnership through Qatar Airways, and coordinated every logistics detail virtually. Every participant rated the experience world-class. That is what resource-constrained execution looks like.
+            </div>
+          </li>
+          <li>
+            <div class="credential-text">
+              <strong>I have led Kenya's first National Bancassurance Conference.</strong>
+              As Chief Administrative Officer of BAK, I coordinated CEOs, regulators, sponsors, and media stakeholders for a flagship national event. I know what it takes to hold a multi-stakeholder narrative under pressure.
+            </div>
+          </li>
+          <li>
+            <div class="credential-text">
+              <strong>I have built internal communications systems from scratch.</strong>
+              At KCB Bancassurance I designed the entire executive operating rhythm that kept 200 people across six countries aligned: meeting cadence, decision tracking, information flow, accountability architecture. The question was never what to communicate. It was how to make communication drive outcomes rather than simply distribute information. That discipline scales directly to 800 people across five countries.
+            </div>
+          </li>
+          <li>
+            <div class="credential-text">
+              <strong>I have prepared senior leaders for every kind of room.</strong>
+              For years I was the person who sat with the MD the night before a board session, a regulatory hearing, or a government engagement and made sure he knew what he needed to say, what he needed to avoid, and what question was going to come from the corner he had not yet considered. Executive communications is not writing speeches. It is anticipating the room before you walk into it.
+            </div>
+          </li>
+          <li>
+            <div class="credential-text">
+              <strong>I thrive in exactly the environment Zipline describes.</strong>
+              High-growth, resource-constrained, multi-market, hands-on. These are not conditions I tolerate. They are conditions I seek.
+            </div>
+          </li>
+        </ul>
+        <div class="highlight-box reveal">
+          What Zipline needs at this moment is not someone who will manage a communications function. It is someone who will build one, from the ground up, in five markets simultaneously, while the organisation is in motion. That is not a description of a role I am applying for. It is a description of what I have been doing for 17 years.
+        </div>
+      </div>
+
+      <div class="offer-right">
+        <div class="profile-box reveal">
+          <div class="profile-title">Linda Juma</div>
+          <div class="profile-sub">Strategic Builder. Nairobi-based.</div>
+          <p class="profile-bio">17 years. East African financial services. Six countries. I build things from scratch when no template exists, and I am the person others default to when something has no clear owner. Boards, regulators, ministers, and powerful people in complex rooms.</p>
+          <div class="profile-markets">
+            <span class="market-tag">Kenya</span>
+            <span class="market-tag">Uganda</span>
+            <span class="market-tag">Tanzania</span>
+            <span class="market-tag">Rwanda</span>
+            <span class="market-tag">South Sudan</span>
+            <span class="market-tag">Burundi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="kente"></div>
+
+<footer>
+  <div class="footer-name">Linda Juma</div>
+  <div class="footer-sub">+254 726 427 977 &nbsp;·&nbsp; ajumalinda@gmail.com &nbsp;·&nbsp; Nairobi, Kenya</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
